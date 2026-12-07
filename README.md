@@ -8,6 +8,11 @@ sipariş teslim et, makine ve araç al.
 - Yerel OpenGL ES 3.0 motoru (Java + Kotlin), harici oyun motoru yok
 - Bütün dokular, sesler ve modeller kodla üretilir (kopya asset yok)
 
+![Gündüz](docs/onizleme_day.jpg)
+![Atölye alanı](docs/onizleme_work.jpg)
+
+*Görseller oyunun kendi dünya verisi ve gölgelendiricileriyle bilgisayarda (WebGL2) çizildi; arayüz katmanı görünmüyor.*
+
 ## APK'yı indir ve kur (yalnızca telefon)
 
 1. Telefonda şu bağlantıyı aç: **https://github.com/cloudehesap1/insaatyapiyoruz/releases/latest/download/BrickForge.apk**

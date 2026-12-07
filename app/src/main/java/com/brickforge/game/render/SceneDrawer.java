@@ -488,13 +488,26 @@ final class SceneDrawer {
                 float cx = g.previewX + 0.5f + dd[0] * 0.55f, cz = g.previewZ + 0.5f + dd[1] * 0.55f;
                 tr.aabb(cx - 0.08f, g.previewY + 0.05f, cz - 0.08f, cx + 0.08f, g.previewY + 0.35f, cz + 0.08f, 0xccffffff, W);
             }
-        } else if (g.aimHit && g.driving == null) {
-            int x = g.aim.x, y = g.aim.y, z = g.aim.z;
-            tr.aabb(x - 0.005f, y - 0.005f, z - 0.005f, x + 1.005f, y + 1.005f, z + 1.005f, 0x22ffffff, W);
+        } else if (g.aimHit && g.driving == null && !Blocks.isPlant(g.aim.block)) {
+            outline(lit, g.aim.x, g.aim.y, g.aim.z, 0xff1a1a1a);
         }
         if (g.breakX >= 0 && g.breakProgress > 0.02f) {
             int x = g.breakX, y = g.breakY, z = g.breakZ;
             crack.aabb(x - 0.01f, y - 0.01f, z - 0.01f, x + 1.01f, y + 1.01f, z + 1.01f, WHITE, Blocks.T_CRACK);
+        }
+    }
+
+    /** Hedef bloğun ince kenar çizgisi (Minecraft tarzı seçim çerçevesi). */
+    private void outline(BoxBatch b, int x, int y, int z, int col) {
+        float t = 0.025f, e = 0.004f;
+        float x0 = x - e, y0 = y - e, z0 = z - e, x1 = x + 1 + e, y1 = y + 1 + e, z1 = z + 1 + e;
+        for (int i = 0; i < 4; i++) {
+            float ax = (i & 1) == 0 ? x0 : x1 - t, az = (i & 2) == 0 ? z0 : z1 - t;
+            b.aabb(ax, y0, az, ax + t, y1, az + t, col, W);                 // dikey kenarlar
+            float yy = (i & 1) == 0 ? y0 : y1 - t, zz = (i & 2) == 0 ? z0 : z1 - t;
+            b.aabb(x0, yy, zz, x1, yy + t, zz + t, col, W);                  // x yönü
+            float xx = (i & 1) == 0 ? x0 : x1 - t;
+            b.aabb(xx, (i & 2) == 0 ? y0 : y1 - t, z0, xx + t, ((i & 2) == 0 ? y0 : y1 - t) + t, z1, col, W); // z yönü
         }
     }
 

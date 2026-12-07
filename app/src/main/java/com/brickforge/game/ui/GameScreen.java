@@ -216,6 +216,7 @@ public final class GameScreen implements GLRenderer.Host, Hud.Callbacks, Menus.C
     @Override public void loadSlot(int s) {
         if (busy) return;
         busy = true;
+        loadProgress = 0f;
         new Thread(() -> {
             String err = null;
             try {
@@ -227,10 +228,9 @@ public final class GameScreen implements GLRenderer.Host, Hud.Callbacks, Menus.C
             busy = false;
             final String fe = err;
             handler.post(() -> {
-                if (fe != null) { Toast.makeText(act, "Kayıt yüklenemedi: " + fe, Toast.LENGTH_LONG).show(); return; }
+                if (fe != null) { loadProgress = 1f; Toast.makeText(act, "Kayıt yüklenemedi: " + fe, Toast.LENGTH_LONG).show(); return; }
                 slot = s;
                 settings.lastSlot = s; settings.save();
-                loadProgress = 0f;
                 synchronized (game) { game.msg("Kaldığın yerden devam ediyorsun. Gün " + game.time.day); }
                 enterGame();
             });

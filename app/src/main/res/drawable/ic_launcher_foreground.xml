@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <!-- izometrik tuğla küp -->
+    <path android:fillColor="#D9673F" android:pathData="M54,26 L80,40 L54,54 L28,40 Z"/>
+    <path android:fillColor="#A8482E" android:pathData="M28,40 L54,54 L54,82 L28,68 Z"/>
+    <path android:fillColor="#7E3420" android:pathData="M54,54 L80,40 L80,68 L54,82 Z"/>
+    <!-- derzler -->
+    <path android:strokeColor="#E8DCC8" android:strokeWidth="1.6" android:pathData="M28,49 L54,63 M28,58 L54,72 M54,63 L80,49 M54,72 L80,58"/>
+    <path android:strokeColor="#E8DCC8" android:strokeWidth="1.6" android:pathData="M41,47 L41,56 M41,65 L41,74 M67,47 L67,56 M67,65 L67,74 M34,52 L34,61 M47,59 L47,68"/>
+    <path android:strokeColor="#E8DCC8" android:strokeWidth="1.4" android:pathData="M41,33 L67,47 M41,47 L67,33"/>
+    <!-- baret -->
+    <path android:fillColor="#F2C230" android:pathData="M40,30 Q54,12 68,30 Z"/>
+    <path android:fillColor="#F2C230" android:pathData="M36,29 L72,29 L72,32 L36,32 Z"/>
+</vector>
